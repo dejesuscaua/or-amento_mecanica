@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Gerar Orçamento</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script>
+        function adicionarLinha() {
+            const tabela = document.getElementById("itens");
+            const novaLinha = tabela.insertRow();
+            novaLinha.innerHTML = `
+                <td><input type="text" name="descricao[]" required></td>
+                <td><input type="number" name="quantidade[]" step="1" required></td>
+                <td><input type="number" name="valor_unitario[]" step="0.01" required></td>
+            `;
+        }
+    </script>
+</head>
+<body>
+    <h1>Formulário de Orçamento</h1>
+    <form action="/gerar_pdf" method="post">
+
+        <h3>Dados da Empresa</h3>
+        <input type="text" name="empresa_nome" placeholder="Nome da Empresa" required>
+        <input type="text" name="empresa_dados" placeholder="Endereço, telefone..." required>
+
+        <h3>Cliente e Veículo</h3>
+            <input type="text" name="cliente_nome" placeholder="Nome do Cliente" required>
+            <input type="text" name="telefone" placeholder="Telefone">
+            <input type="text" name="endereco" placeholder="Endereço do Cliente" required>
+            <input type="text" name="numero" placeholder="Número" required>
+            <input type="text" name="marca" placeholder="Marca">
+            <input type="text" name="modelo" placeholder="Modelo">
+            <input type="text" name="placa" placeholder="Placa">
+            <input type="text" name="cor" placeholder="Cor">
+            <input type="text" name="km" placeholder="KM">
+            <input type="text" name="ano" placeholder="Ano">
+
+
+        <!-- Novos campos -->
+        <input type="text" name="hora" placeholder="Hora">
+        <input type="text" name="entrada" placeholder="Entrada em (data/hora)">
+        <input type="text" name="entrega" placeholder="Entrega em (data/hora)">
+
+        <h3>Serviços/Peças</h3>
+        <table border="1" id="itens">
+            <tr>
+                <th>Descrição</th>
+                <th>Quantidade</th>
+                <th>Valor Unitário</th>
+            </tr>
+            <tr>
+                <td><input type="text" name="descricao[]" required></td>
+                <td><input type="number" name="quantidade[]" step="1" required></td>
+                <td><input type="number" name="valor_unitario[]" step="0.01" required></td>
+            </tr>
+        </table>
+
+        <button type="button" onclick="adicionarLinha()">+ Adicionar Item</button>
+
+        <h3>Custos Extras</h3>
+        <input type="number" name="servicos_terceiros" step="0.01" placeholder="Serviços Terceiros">
+        <input type="number" name="material_usado" step="0.01" placeholder="Material Usado">
+        <input type="number" name="mao_obra" step="0.01" placeholder="Mão de Obra">
+
+        <h3>Totais</h3>
+        <input type="number" name="subtotal" step="0.01" placeholder="Subtotal">
+        <input type="number" name="descontos" step="0.01" placeholder="Descontos">
+        <input type="number" name="total" step="0.01" placeholder="Total Geral">
+
+        <h3>Observações</h3>
+        <textarea name="observacoes" rows="4"></textarea>
+
+        <br><br>
+        <button type="submit">Gerar PDF</button>
+    </form>
+</body>
+</html>
